@@ -1,0 +1,37 @@
+name: Release-Dateien anhängen
+
+on:
+  push:
+    paths:
+      - '.github/workflows/attach-release-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: APK und Quelltext-Archiv laden
+        run: |
+          set -euo pipefail
+          fetch() {
+            local page="$1" out="$2" link
+            link="$(curl -fsSL -A 'Mozilla/5.0' "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles\.org/dl/[0-9.a-f]+/[A-Za-z0-9]+/[^"]+' | head -1)"
+            test -n "$link"
+            curl -fsSL -A 'Mozilla/5.0' -o "$out" "$link"
+          }
+          fetch "w4A6P4nKJTOO/echowerk-1.0.0.apk" "EchoWerk-1.0.0.apk"
+          fetch "wXA5P3nJJdCc/echowerk-1.0.0-source.zip" "EchoWerk-1.0.0-source.zip"
+          ls -l EchoWerk-1.0.0.apk EchoWerk-1.0.0-source.zip
+      - name: Prüfsummen kontrollieren
+        run: |
+          set -euo pipefail
+          echo "ff507d279aef9ac633f8ef6693694c710008229a397b82779398fd7e851f7dc5  EchoWerk-1.0.0.apk" | sha256sum -c -
+          echo "f4f0918b060e1a364197b365cbeb415c798408784928d3542cc6710cc8075f14  EchoWerk-1.0.0-source.zip" | sha256sum -c -
+      - name: An Release v1.0.0 anhängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v1.0.0 EchoWerk-1.0.0.apk EchoWerk-1.0.0-source.zip --repo "${{ github.repository }}" --clobber

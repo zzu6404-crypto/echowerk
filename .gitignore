@@ -1,0 +1,7 @@
+build/
+dist/
+tools/
+upstream/
+node_modules/
+*.keystore
+*.idsig
