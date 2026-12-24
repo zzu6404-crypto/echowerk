@@ -51,6 +51,17 @@ die du selbst einträgst.
 
 ---
 
+## Screenshots
+
+Im Browser mit Testdaten gerendert (Fake-Echo, Fake-Home-Assistant und Fake-KI über dieselbe Android-Brücke wie in
+der APK) – kein Gerätetest, die Oberfläche wurde auf einem Handy nicht angesehen.
+
+| Echo | Licht | KI |
+|---|---|---|
+| <img src="docs/01-echo.jpg" width="250" alt="Echo-Tab: Ring, Status, Lautstärke, Mikrofon stumm, Nicht stören, Wake-Sound"> | <img src="docs/02-licht.jpg" width="250" alt="Licht-Tab: 12-LED-Ring, Farben, Helligkeit, Effekte"> | <img src="docs/03-ki.jpg" width="250" alt="KI-Tab: Chat mit ausgeführten Aktionen für Licht, Ring und Szene"> |
+
+---
+
 ## Download
 
 Die APK liegt **nur unter Releases**: [Neueste Version herunterladen](../../releases/latest) (Datei
@@ -125,7 +136,7 @@ app/
   AndroidManifest.xml
   tests/run_tests.js, tests/ui_smoke.js
 build.sh                                  APK-Build ohne Gradle
-docs/banner.svg                           Startseiten-Banner
+docs/banner.svg, docs/01-echo.jpg …      Banner und Screenshots der Startseite
 analysis/report.md                        Reverse-Engineering-Bericht
 analysis/ledger.md                        Belegkette (SHA-256-verkettet)
 GATES.md, REVIEW.md                       Prüfplan mit Ergebnissen, Code-Review
