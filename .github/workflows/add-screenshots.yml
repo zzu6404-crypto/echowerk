@@ -1,0 +1,41 @@
+name: Screenshots ins Repository legen
+
+on:
+  push:
+    paths:
+      - '.github/workflows/add-screenshots.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bilder laden und Prüfsummen kontrollieren
+        run: |
+          set -euo pipefail
+          mkdir -p docs
+          fetch() {
+            local page="$1" out="$2" link
+            link="$(curl -fsSL -A 'Mozilla/5.0' "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles\.org/dl/[0-9.a-f]+/[A-Za-z0-9]+/[^"]+' | head -1)"
+            test -n "$link"
+            curl -fsSL -A 'Mozilla/5.0' -o "$out" "$link"
+          }
+          fetch "wYAdPKnVqTAq/01-echo.jpg" "docs/01-echo.jpg"
+          fetch "wzABPLnlmNBf/02-licht.jpg" "docs/02-licht.jpg"
+          fetch "wWATPKn5mThV/03-ki.jpg" "docs/03-ki.jpg"
+          echo "0b56ed404f8692dea5db9a517ceb8c9d2445df9e765f79cf8d1aa586ee0944d1  docs/01-echo.jpg" | sha256sum -c -
+          echo "92b403e68b22483d50788ea113b7146edcbb2033831b8f0e739734d4197dd012  docs/02-licht.jpg" | sha256sum -c -
+          echo "976770041eaa1c8ce10bba81693c0228c2851689eeaac31a18c622223a32d699  docs/03-ki.jpg" | sha256sum -c -
+          ls -l docs/*.jpg
+      - name: Committen und pushen
+        run: |
+          set -euo pipefail
+          git config user.name "EchoWerk Bot"
+          git config user.email "echowerk@users.noreply.github.com"
+          git add docs/01-echo.jpg docs/02-licht.jpg docs/03-ki.jpg
+          git commit -m "Screenshots der Oberfläche ergänzen (im Browser mit Testdaten gerendert)"
+          git push
