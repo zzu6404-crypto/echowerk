@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="EchoWerk – Android-App für Echo mit hassmic">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F1114"/>
+      <stop offset="0.55" stop-color="#15181C"/>
+      <stop offset="1" stop-color="#1E2227"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.46" r="0.55">
+      <stop offset="0" stop-color="#E9A23B" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E9A23B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#56C7E0" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#56C7E0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#glow)"/>
+  <rect width="1280" height="400" fill="url(#glow2)"/>
+
+  <!-- Signatur: 12-Punkt-Ring, 9 amber + 3 cyan -->
+  <g transform="translate(30 0)">
+    <circle cx="1030" cy="200" r="142" fill="none" stroke="#262B31" stroke-width="1.5"/>
+    <circle cx="1000" cy="88" r="8.5" fill="#E9A23B" fill-opacity="0.95"/>
+    <circle cx="1056" cy="103" r="8.5" fill="#E9A23B" fill-opacity="0.9"/>
+    <circle cx="1097" cy="144" r="10" fill="#56C7E0"/>
+    <circle cx="1112" cy="200" r="10" fill="#56C7E0"/>
+    <circle cx="1097" cy="256" r="10" fill="#56C7E0"/>
+    <circle cx="1056" cy="297" r="8.5" fill="#E9A23B" fill-opacity="0.38"/>
+    <circle cx="1000" cy="312" r="8.5" fill="#E9A23B" fill-opacity="0.24"/>
+    <circle cx="944" cy="297" r="8.5" fill="#E9A23B" fill-opacity="0.3"/>
+    <circle cx="903" cy="256" r="8.5" fill="#E9A23B" fill-opacity="0.42"/>
+    <circle cx="888" cy="200" r="8.5" fill="#E9A23B" fill-opacity="0.56"/>
+    <circle cx="903" cy="144" r="8.5" fill="#E9A23B" fill-opacity="0.72"/>
+    <circle cx="944" cy="103" r="8.5" fill="#E9A23B" fill-opacity="0.86"/>
+    <text x="1030" y="362" text-anchor="middle" fill="#6E7682" font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif" font-size="13" letter-spacing="3">12-PUNKT-RING</text>
+  </g>
+
+  <!-- Textblock -->
+  <g font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif">
+    <text x="84" y="122" fill="#8B93A0" font-size="17" font-weight="600" letter-spacing="3.2">ANDROID-APP FÜR ECHO + HASSMIC</text>
+    <text x="82" y="222" font-size="108" font-weight="700" letter-spacing="-1.5"><tspan fill="#F4F1EA">Echo</tspan><tspan fill="#E9A23B">Werk</tspan></text>
+    <text x="86" y="268" fill="#C9CED6" font-size="24">Echo steuern. Lichtring formen. Abkürzungen bauen. Eigene KI anschließen.</text>
+
+    <g font-size="15" font-weight="600">
+      <rect x="86" y="300" width="176" height="38" rx="19" fill="#1B1F24" stroke="#343A42"/>
+      <text x="174" y="324" text-anchor="middle" fill="#E9A23B">Android 8+ · 70 KB</text>
+
+      <rect x="276" y="300" width="204" height="38" rx="19" fill="#1B1F24" stroke="#343A42"/>
+      <text x="378" y="324" text-anchor="middle" fill="#C9CED6">hassmic · Port 28931</text>
+
+      <rect x="494" y="300" width="236" height="38" rx="19" fill="#1B1F24" stroke="#343A42"/>
+      <text x="612" y="324" text-anchor="middle" fill="#C9CED6">kein Amazon · keine Cloud</text>
+    </g>
+  </g>
+</svg>
